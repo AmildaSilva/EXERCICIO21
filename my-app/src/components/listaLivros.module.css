@@ -1,0 +1,132 @@
+.listaContainer {
+    max-width: 500px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.tituloLista {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.listaVazia {
+    text-align: center;
+    padding: 3rem 1rem;
+    background: #f9fafb;
+    border: 1px dashed #d1d5db;
+    border-radius: 12px;
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+.cardLivro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    padding: 1rem;
+    gap: 1rem;
+}
+
+.cardLivro:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-color: #d1d5db;
+}
+
+.infoLivro {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.nomeLivro {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #111827;
+    margin: 0;
+}
+
+.autor {
+    font-size: 0.875rem;
+    color: #6b7280;
+    margin: 0;
+}
+
+.acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem; 
+  flex-shrink: 0; 
+}
+
+.status {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    min-width: 70px;
+    justify-content: center;
+   
+}
+
+.statusLido {
+    background: #dcfce7;
+    color: #166534;
+    
+}
+
+.statusNaoLido {
+    background: #fee2e2;
+    color: #991b1b;
+        
+}
+.statusWrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.botaoExcluir {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: all 0.15s;
+}
+
+.botaoExcluir:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+  transform: scale(1.05);
+}
+
+@media (max-width: 600px) {
+    .cardLivro {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+
+
+}
