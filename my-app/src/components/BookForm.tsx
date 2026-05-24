@@ -33,7 +33,7 @@ const FormularioLivro = ({ aoEnviar }: Props) => {
       <h2 className={styles.formTitle}>Cadastrar Livro</h2>
       <div className={styles.formGroup}>
         <label className={styles.label} htmlFor="title">
-          Título do Livro
+          Titulo do Livro
         </label>
         <input
           id="title"

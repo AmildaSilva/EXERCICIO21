@@ -6,13 +6,11 @@ import type { Livro } from './tipos/Livro';
 import axios from 'axios';
 import ListaLivros from './components/BookList';
 
-const API_URL = 'https://crudcrud.com/api/7f5419d66f2a432894cf630bb3cc8556/livros';
+const API_URL = 'https://crudcrud.com/api/d9c6421172b344f5a24f7e8ce5de9405/livros';
 
 function App() {
 
   const [livros, setLivros] = useState<Livro[]>([]);
-
-
 
   const adicionarLivro = (dados: Livro) => {
 
@@ -26,11 +24,11 @@ function App() {
       .then(response => setLivros(response.data))
   }, [])
 
-  const alterarStatusLivro = async (id: number, status: boolean) => {
+  const alterarStatusLivro = async (id: string, livroCompleto: Omit<Livro, '_id'>) => {
     const livrosAnteriores = livros;
-    setLivros(prev => prev.map(livro => livro._id === id ? { ...livro, status } : livro));
+    setLivros(prev => prev.map(livro => livro._id === id ? { _id: id, ...livroCompleto } : livro));
     try {
-      await axios.put(`${API_URL}/${id}`, { status });
+      await axios.put(`${API_URL}/${id}`, livroCompleto);
     } catch (error) {
       setLivros(livrosAnteriores);
       console.error("Erro ao alterar status do livro:", error);
@@ -38,7 +36,7 @@ function App() {
     }
   }
 
-  const excluirLivro = async (id: number) => {
+  const excluirLivro = async (id: string) => {
     if (!window.confirm("Deseja realmente excluir este livro?")) return;
     const livrosAnteriores = livros;
     setLivros(prev => prev.filter(livro => livro._id !== id));

@@ -6,8 +6,8 @@ import styles from './listaLivros.module.css';
 
 type    Props = {
   livros: Livro[]
-  aoExcluir: (id: number) => void
-  aoAlterarStatus: (id: number, status: boolean) => void
+  aoExcluir: (id: string) => void
+  aoAlterarStatus: (id: string, livroCompleto: Omit<Livro, '_id'>) => void
 }
 
 const ListaLivros = ({ livros, aoExcluir, aoAlterarStatus }: Props) => {

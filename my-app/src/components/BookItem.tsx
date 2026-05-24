@@ -4,8 +4,8 @@ import styles from './listaLivros.module.css';
 
 type Props = {
   livro: Livro
-  aoExcluir: (id: number) => void
-  aoAlterarStatus: (id: number, status: boolean) => void
+  aoExcluir: (id: string) => void
+  aoAlterarStatus: (id: string, livroCompleto: Omit<Livro, '_id'>) => void
 }
 
 
@@ -23,7 +23,7 @@ const ItemLivro = ({ livro, aoExcluir, aoAlterarStatus }: Props) => {
 
       <button
         className={styles.botaoAlterarStatus}
-        onClick={() => aoAlterarStatus(livro._id!, !livro.status)}
+        onClick={() => aoAlterarStatus(livro._id!, { title: livro.title, autor: livro.autor, status: !livro.status })}
         title="Alterar status"
       >
         🔄

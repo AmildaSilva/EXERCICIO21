@@ -1,5 +1,5 @@
 export type Livro = {
-  _id?: number;
+  _id?: string;
   title: string;
   autor: string;
   status: boolean;
